@@ -6,7 +6,8 @@
 
 volatile uint32_t ulCounter = 0;
 
-void vApplicationIdleHook(void){
+void vApplicationIdleHook(void){ //this won't run unless added to the component config, idf.py menuconfig> component config>freertos>kernel>check configUSE_IDLE_HOOK (need to press spacebar)>press ESC until you can save the configuration
+//use this space for unimportant or housekeeping work (run it during idle task)
     ulCounter++;
     if(ulCounter%100 == 0){
         printf("%ld -->\n", ulCounter);
