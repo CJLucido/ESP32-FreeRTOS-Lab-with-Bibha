@@ -21,13 +21,14 @@ void app_main(){
 }
 
 void TaskSusp1(void* pvParameters){
-    for(;;){
-        vTaskDelay(pdMS_TO_TICKS(500));
+    for(;;){//infinite loops are useful if you aren't doing what is happening in delete_main.c
+        //running state...//
+        vTaskDelay(pdMS_TO_TICKS(500)); //from running to blocked state
         printf("From Task 1 Resume Task 2\n");
-        vTaskResume(taskhandle2);
+        vTaskResume(taskhandle2); //from suspend to running state. if the task is not suspended then it won't do anything (won't restart it), if it is suspended then it will resume it. if it doesn't exist hen it will crash
         printf("From Task 1 Suspend Task 1\n");
         printf("..........................\n");
-        vTaskSuspend(taskhandle1);
+        vTaskSuspend(taskhandle1);//from running to suspended state. because we are suspending this same task, you could have put null here instead of the task handler
     }
 }
 void TaskSusp2(void* pvParameters){
