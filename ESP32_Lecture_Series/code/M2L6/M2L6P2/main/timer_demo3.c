@@ -11,7 +11,9 @@ void prvCallBack(TimerHandle_t xtimer){
     xNow = xTaskGetTickCount();
     printf("The Timer expired at tick %ld , Counter value is %d\n", xNow, uCounter);
     uCounter++;
-    xTimerReset(xtimer, 0);
+    xTimerReset(xtimer, 0);//reloads the timer, even though it would only run once now it runs more than once. You could have a reason to do this at the end of some other sequence rather than periodically/at a set period
+    //because only xOneSHotTimer is using the cb on the create function, xTIMER will always be xONESHotTimer handle
+    //when is the timer reset? (she says's it's not when the daemon receives it, I think she said it's from when it was called)
     printf("imer Reset Done\n");
 }
 
