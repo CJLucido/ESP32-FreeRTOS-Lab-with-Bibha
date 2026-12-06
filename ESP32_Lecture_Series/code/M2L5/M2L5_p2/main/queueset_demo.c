@@ -18,7 +18,7 @@ void vSender2(void* pvParameters){
     int value = 200;
     for(;;){
         vTaskDelay(pdMS_TO_TICKS(200));
-        xQueueSend(xQueue1, &value, 0);
+        xQueueSend(xQueue2, &value, 0);//had to correct to the right queue (the second one). This was a typo.
     }
 }
 
@@ -26,7 +26,9 @@ void vReceiver(void* pvParameter){
     int value;
     QueueHandle_t xQueueWithData;
     for(;;){
-        xQueueWithData = (QueueHandle_t)xQueueSelectFromSet(xQueueSet, portMAX_DELAY);
+        xQueueWithData = (QueueHandle_t)xQueueSelectFromSet(//getting ANY data from the queueset, so whichever queue is available at the time of the call! which is why the output is alternating
+            xQueueSet,
+            portMAX_DELAY);//portMAX_DELAY blocks the queueset to wait for the queue to have data, so in the next step we don't have to wait because we know value has data
         xQueueReceive(xQueueWithData, &value, 0);
         printf("The value is %d\n", value);
     }
@@ -35,7 +37,7 @@ void vReceiver(void* pvParameter){
 void app_main(){
     xQueue1 = xQueueCreate(5, sizeof(int));
     xQueue2 = xQueueCreate(5, sizeof(int));
-    xQueueSet = xQueueCreateSet(10);
+    xQueueSet = xQueueCreateSet(10);//must be the sum of all queues
     xQueueAddToSet(xQueue1, xQueueSet);
     xQueueAddToSet(xQueue2, xQueueSet);
     xTaskCreatePinnedToCore(vSender1, "Sender1", 4096, NULL, 1, NULL, 1);
