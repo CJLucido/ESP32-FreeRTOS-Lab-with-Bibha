@@ -11,7 +11,12 @@
 #include "soc/uart_pins.h"
 #include"esp_log.h"
 #include "esp_system.h"
-
+//understanding the runtime behavior (tracing timing) is more difficult than writing the app itself
+//tracing is a technique where system events, timing, info and app data are continuously recorded and streamed to offline or live analysis
+//esp-idf has a trace component to help
+//https://github.com/espressif/esp-idf/tree/release/v6.0/components/esp_trace
+//core manages buffering and flow control, Ports can use UART (with encoder_sysview.c library) and JTAG
+//trace libraries affect how trace events are encoded and interpreted. SEGGER SystemView is the most common
 static const char *TAG = "demo";
 
 esp_trace_open_params_t esp_trace_get_user_params(void)
