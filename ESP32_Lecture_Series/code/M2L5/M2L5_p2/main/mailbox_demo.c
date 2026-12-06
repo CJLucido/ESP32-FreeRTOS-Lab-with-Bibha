@@ -15,7 +15,7 @@ void vSenderTask(void* pvParameter){
     data.x = 1;
     data.y = 2;
     for(;;){
-        xQueueOverwrite(xMailBox, &data);
+        xQueueOverwrite(xMailBox, &data);//the data is never removed, just changed. This is a useful optimization because the memory address doesn't have to be formed/allocated for every data packet
         data.x += 1;
         data.y = data.x+1;
         vTaskDelay(pdMS_TO_TICKS(1000));
@@ -25,7 +25,7 @@ void vSenderTask(void* pvParameter){
 void vReceiverTask(void* pvParameter){
     Data_t receivedData;
     for(;;){
-        xQueuePeek(xMailBox, &receivedData, portMAX_DELAY);
+        xQueuePeek(xMailBox, &receivedData, portMAX_DELAY);//also not removing, just taking a copy of the item from the front of the queue (necessary to keep alive if you are going to modify the same item on the next iteration of the send task)
         printf("The Data Received is %d and %d\n", receivedData.x, receivedData.y);
     }
 }
