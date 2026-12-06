@@ -21,7 +21,7 @@ static const char *TAG = "demo";
 
 esp_trace_open_params_t esp_trace_get_user_params(void)
 {
-    static esp_apptrace_config_t app_trace_config = APPTRACE_CONFIG_DEFAULT();
+    static esp_apptrace_config_t app_trace_config = APPTRACE_CONFIG_DEFAULT(); //needs to be static so after every iteration it remains the same
 #if CONFIG_APPTRACE_DEST_UART
     /* Override default values to use console pins as a uart channel */
     app_trace_config.dest_cfg.uart.tx_pin_num = U0TXD_GPIO_NUM;
@@ -29,11 +29,11 @@ esp_trace_open_params_t esp_trace_get_user_params(void)
 #endif
 
     esp_trace_open_params_t trace_params = {
-        .core_cfg = NULL,
-        .encoder_name = "sysview",
-        .encoder_cfg = NULL,
-        .transport_name = "apptrace",
-        .transport_cfg = &app_trace_config,
+        .core_cfg = NULL, //default settings
+        .encoder_name = "sysview", // telling which encoder we are communicate with
+        .encoder_cfg = NULL, //default
+        .transport_name = "apptrace", //in apptrace we are using UART (set up in settings/menuconfig)
+        .transport_cfg = &app_trace_config, // getting that static address for the value above
     };
     return trace_params;
 }
