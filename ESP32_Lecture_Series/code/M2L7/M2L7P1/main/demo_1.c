@@ -10,7 +10,7 @@ void incrementCounter(void){
     temp = globalCounter;
     //MOdify
     temp++;
-    vTaskDelay(1); //Forced Context Switch Here, without this it would increment perfectly fine, but with this (to exemplify real world delays) the incrementing is all messed up because the counter is skipping some of the tasks (A:1, B:1,A2:, B:2...A isn't sticking)
+    vTaskDelay(1); //Forced Context Switch Here (Task A is getting preempted), without this it would increment perfectly fine, but with this (to exemplify real world delays) the incrementing is all messed up because the counter is skipping some of the tasks (A:1, B:1,A2:, B:2...A isn't sticking)
     //Write back
     globalCounter = temp;
 }
