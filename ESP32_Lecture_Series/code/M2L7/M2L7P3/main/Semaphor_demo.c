@@ -48,11 +48,11 @@ void evenTask(void* pv){
 }
 
 void app_main(){
-    dataSem = xSemaphoreCreateBinary();
+    dataSem = xSemaphoreCreateBinary();//synchronization method
 
     xTaskCreatePinnedToCore(producerTask, "Producer", 2048, NULL, 1, NULL, 1);
     xTaskCreatePinnedToCore(evenTask, "Even Task", 2048, NULL, 1, NULL, 1);
-    vTaskDelay(1);// this will make it so that the odd task waits the whole time the even task waits, meaning the even task would never see the semaphore-available signal! So because of this you need the else statements in the odd and even tasks
+    vTaskDelay(1);//Makes it out of sync! this will make it so that the odd task waits the whole time the even task waits, meaning the even task would never see the semaphore-available signal! So because of this you need the else statements in the odd and even tasks
     xTaskCreatePinnedToCore(oddTask, "Odd Task", 2048, NULL, 1, NULL, 1);
     
     
