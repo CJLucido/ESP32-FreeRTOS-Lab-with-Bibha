@@ -3,6 +3,8 @@
 #include"freertos/task.h"
 #include"freertos/semphr.h"
 
+//the program won't crash! it will just get stuck!
+
 SemaphoreHandle_t mutex1;
 SemaphoreHandle_t mutex2;
 
