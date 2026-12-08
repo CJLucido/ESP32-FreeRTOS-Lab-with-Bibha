@@ -39,6 +39,7 @@ void app_main(void){
     REG_WRITE_M(GPIO_OUT_W1TC_REG,(1UL<<2));//drive to low before loop. ALWAYS SET OUTPUTS TO A KNOWN STATE BEFORE THE MAIN LOOP
     while (1)
     {
+        //the if uses a "bitwise & filter"
         if((REG_READ_M(GPIO_IN_REG)&(1UL<<0))==0)){// if the register reads, at address GPIO_IN_REG, 0 at bit 0 then the value is 0. The mask, with a 1 at bit (leftshift) 0, is used to target the 0th bit at the address, all other bits before it are considered 0.
             // Register (GPIO_IN_REG):  ...0001 0110  (Bit 0 is 0)
             //& Bitmask  (1UL << 0):     ...0000 0001  (Only Bit 0 is 1) //get rid of everything in the line above that are in the positions of the zeros here, and keep whatever positions has a 1 here
