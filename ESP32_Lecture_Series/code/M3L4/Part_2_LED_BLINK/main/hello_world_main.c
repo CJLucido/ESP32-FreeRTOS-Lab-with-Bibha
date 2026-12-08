@@ -10,6 +10,8 @@
 // ── Addresses from TRM document(Technical Reference Manual) v5.7 Table 6.12-1 and Table 6.12-2 ─────────────
 //reg is short for register
 //input output mux? gpio pin 2 register
+//IO_MUX (Input/Output Multiplexer) is a hardware block on a microcontroller or chip that lets software pick which internal signal or function connects to a physical pin.
+//Instead of locking every pin to a single fixed job, the IO_MUX acts like a switchboard so one physical pin can serve different roles at different times
 #define IO_MUX_GPIO2_REG     0x3FF49040UL  // TRM Table 6.12-2, note that UL (unsigned long) was appended to the end: Prevents signed overflow, Safe bitwise operations (predictable, never undefined), Pointer casting (clean matching)
 #define GPIO_FUNC2_OUT_SEL   0x3FF44538UL  // 0x3FF44530+4*2, §6.12.1
 #define GPIO_ENABLE_W1TS_REG 0x3FF44024UL  // TRM Table 6.12-1
