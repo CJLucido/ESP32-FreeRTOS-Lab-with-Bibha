@@ -1,7 +1,11 @@
 #include"freertos/FreeRTOS.h"
 #include"driver/gpio.h"
 
-//see hello world main also
+//see hello world main also for more detail about the foundation pattern here
+
+//DANGER this doesn't demonstrate how to have 2 different gpio interrupt pins give specific values to separate pins (like 16 giving a value to 1 and 4 giving a value to 2)
+//for that see a later lecture directory
+
 
 void ISR(void* arg){// NOTE we don't write a second function to handle gpio 16 separately. Now a change on EITHER pin will change the value of pin 2
     //disable gpio4 interrupt
