@@ -3,7 +3,7 @@
 #include"hal/gpio_ll.h" //this is a better pattern and now more common than CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y
 //ll stands for low level and all functions with that on them will be in IRAM, not flash (so safe from crashing during NVS ops, OTA updates, and tasks pinging flash)
 
-//if you're looking for using ISR service see P11
+//if you're looking for using ISR service see P12
 
 uint32_t last_state_seen = 0;
 
