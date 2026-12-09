@@ -1,8 +1,10 @@
 #include"freertos/FreeRTOS.h"
 #include"driver/gpio.h"
 
-void ISR(void* arg){
-    //diable gpio4 interrupt
+//see hello world main also
+
+void ISR(void* arg){// NOTE we don't write a second function to handle gpio 16 separately. Now a change on EITHER pin will change the value of pin 2
+    //disable gpio4 interrupt
     gpio_intr_disable(GPIO_NUM_4);
     gpio_intr_disable(GPIO_NUM_16);
     gpio_set_level(GPIO_NUM_2, !(gpio_get_level(GPIO_NUM_2)));
