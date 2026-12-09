@@ -3,7 +3,7 @@
 #include"freertos/queue.h"
 #include"driver/gpio.h"
 
-//NO TICK COUNTERS REQUIRED DUE TO THE SCHEDULER!
+//NO TICK COUNTERS REQUIRED DUE TO THE SCHEDULER! BUT STILL USING POLLING!
 
 static QueueHandle_t gesture_queue;
 
