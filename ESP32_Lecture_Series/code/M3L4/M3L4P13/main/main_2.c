@@ -4,7 +4,7 @@
 #include"freertos/task.h"//note these 2 other header files
 #include"freertos/queue.h"//note these 2 other header files
 
-//Fix for race condition with a queue!
+//Fix for race condition with a queue! The while loop in main isn't overwriting what happened during the ISR.
 
 QueueHandle_t inc_queue;
 
